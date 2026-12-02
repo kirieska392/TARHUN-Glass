@@ -92,6 +92,7 @@ internal fun StyleControls(style: GlassStyle, samsung: Boolean, change: (GlassSt
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+    TypographyControls(style.typography) { change(style.copy(typography = it)) }
 }
 
 private fun tintLabel(tint: GlassTint) = when (tint) {

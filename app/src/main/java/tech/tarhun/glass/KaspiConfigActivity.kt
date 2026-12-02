@@ -106,7 +106,7 @@ class KaspiConfigActivity : ComponentActivity() {
                             Wordmark()
                             SectionHeader("Kaspi Glass", if (configuring) "Оформление экземпляра #$id" else "Ручной баланс в тенге")
                             balance?.let {
-                                KaspiBalanceEditor(it, widgets) {
+                                KaspiBalanceEditor(it, widgets, editImmediately = !configuring && id != invalid) {
                                     if (!configuring && id != invalid) finish()
                                 }
                             }
@@ -151,11 +151,13 @@ class KaspiConfigActivity : ComponentActivity() {
 }
 
 @Composable
-private fun KaspiBalanceEditor(balance: KaspiBalance, widgets: KaspiWidgets, onSaved: () -> Unit) {
+private fun KaspiBalanceEditor(
+    balance: KaspiBalance, widgets: KaspiWidgets, editImmediately: Boolean, onSaved: () -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var editing by rememberSaveable { mutableStateOf(false) }
-    var amount by rememberSaveable { mutableStateOf("") }
+    var editing by rememberSaveable { mutableStateOf(editImmediately) }
+    var amount by rememberSaveable { mutableStateOf(if (editImmediately) Tenge.inputText(balance.amount) else "") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     Panel {

@@ -233,10 +233,14 @@ internal fun GlassPreview(style: GlassStyle, form: DemoSize, compact: Boolean = 
                     DemoSize.SQUARE -> 34.sp
                     DemoSize.WIDE -> 38.sp
                 }
-                Text(time, color = Color(palette.text), fontSize = timeSize, lineHeight = timeSize,
-                    fontWeight = FontWeight.Light, maxLines = 1)
+                if (style.typography.value == tech.tarhun.glass.engine.GlassTextStyle()) {
+                    Text(time, color = Color(palette.text), fontSize = timeSize, lineHeight = timeSize,
+                        fontWeight = FontWeight.Light, maxLines = 1)
+                } else {
+                    TypographyText(time, style.typography.value, timeSize.value.toInt(), Color(palette.text))
+                }
                 Spacer(Modifier.height(3.dp))
-                Text(date, color = Color(palette.secondary), fontSize = 11.sp, maxLines = 1)
+                TypographyText(date, style.typography.supporting, 11, Color(palette.secondary))
             }
             if (form == DemoSize.WIDE) {
                 GlassMark(Modifier.align(Alignment.TopEnd).padding(top = 10.dp).size(13.dp), Color(palette.accent))
