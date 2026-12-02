@@ -15,20 +15,33 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/kaspi_label"
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:minHeight="30dp"
-                android:gravity="center_vertical"
-                android:text="@string/kaspi_balance"
-                android:textColor="#633939"
-                android:textSize="13sp" />
+                android:layout_weight="1">
+                <TextView
+                    android:id="@+id/kaspi_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:minHeight="30dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/kaspi_balance"
+                    android:textColor="#633939"
+                    android:textSize="13sp" />
+                <ImageView
+                    android:id="@+id/kaspi_label_image"
+                    android:minHeight="30dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+            </FrameLayout>
 
             <ImageView
                 android:id="@+id/kaspi_visibility"
@@ -40,21 +53,33 @@
                 android:src="@drawable/kaspi_ic_eye" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/kaspi_amount"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center_vertical"
-            android:includeFontPadding="false"
-            android:letterSpacing="-0.045"
-            android:maxLines="1"
-            android:text="@string/kaspi_empty"
-            android:textColor="#271B1C"
-            android:textDirection="ltr"
-            android:textSize="32sp" />
+            android:layout_weight="1">
+            <TextView
+                android:id="@+id/kaspi_amount"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.045"
+                android:maxLines="1"
+                android:text="@string/kaspi_empty"
+                android:textColor="#271B1C"
+                android:textDirection="ltr"
+                android:textSize="32sp" />
+            <ImageView
+                android:id="@+id/kaspi_amount_image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -62,18 +87,30 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/kaspi_time"
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="@string/kaspi_no_update"
-                android:textColor="#633939"
-                android:textSize="11sp" />
+                android:layout_weight="1">
+                <TextView
+                    android:id="@+id/kaspi_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/kaspi_no_update"
+                    android:textColor="#633939"
+                    android:textSize="11sp" />
+                <ImageView
+                    android:id="@+id/kaspi_time_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+            </FrameLayout>
 
             <ImageView
                 android:id="@+id/kaspi_edit"

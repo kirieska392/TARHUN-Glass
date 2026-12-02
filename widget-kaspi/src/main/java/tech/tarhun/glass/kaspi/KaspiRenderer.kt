@@ -15,6 +15,8 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import tech.tarhun.glass.engine.GlassMode
+import tech.tarhun.glass.engine.GlassWidgetText
+import tech.tarhun.glass.engine.WidgetTextSlot
 import tech.tarhun.glass.engine.GlassRemoteViews
 import tech.tarhun.glass.engine.GlassStyle
 import tech.tarhun.glass.engine.resolveGlassMode
@@ -81,21 +83,31 @@ fun kaspiLayout(
         val padding = if (expanded) 15 else 9
         val pixels = (padding * context.resources.displayMetrics.density).roundToInt()
         setViewPadding(R.id.kaspi_content, pixels, 0, pixels, 0)
-        setTextViewText(R.id.kaspi_label, context.getString(if (expanded) R.string.kaspi_balance_expanded else R.string.kaspi_balance))
-        setTextViewText(R.id.kaspi_amount, amount)
-        setContentDescription(R.id.kaspi_amount, amountDescription)
-        setTextViewTextSize(R.id.kaspi_amount, TypedValue.COMPLEX_UNIT_SP, fitAmount(
-            context, amount, (if (expanded) 37f else 29f) * options.scale / 100,
-            size.width - padding * 2, size.height - 67,
-        ))
-        setTextViewText(R.id.kaspi_time, timestamp)
-        setViewVisibility(R.id.kaspi_time, if (options.showUpdated) View.VISIBLE else View.INVISIBLE)
+        val label = context.getString(if (expanded) R.string.kaspi_balance_expanded else R.string.kaspi_balance)
+        val primary = style.typography.value
+        val supporting = style.typography.supporting
+        val baseAmount = (if (expanded) 37f else 29f) * options.scale / 100
+        val contentWidth = size.width - padding * 2
+        GlassWidgetText.apply(
+            context, this, WidgetTextSlot(R.id.kaspi_amount, R.id.kaspi_amount_image),
+            amount, amountDescription, primary, baseAmount,
+            fitAmount(context, amount, baseAmount * primary.size / 100, contentWidth, size.height - 67),
+            contentWidth, size.height - 67, glass.day.text, glass.night.text,
+        )
+        GlassWidgetText.apply(
+            context, this, WidgetTextSlot(R.id.kaspi_label, R.id.kaspi_label_image),
+            label, label, supporting, 13f, 13f * supporting.size / 100,
+            contentWidth - 44, 29f, glass.day.secondary, glass.night.secondary,
+        )
+        GlassWidgetText.apply(
+            context, this, WidgetTextSlot(R.id.kaspi_time, R.id.kaspi_time_image),
+            timestamp, timestamp, supporting, 11f, 11f * supporting.size / 100,
+            contentWidth - if (expanded) 112 else 38, 32f, glass.day.secondary, glass.night.secondary,
+            visible = options.showUpdated,
+        )
         setViewVisibility(R.id.kaspi_edit, if (expanded) View.VISIBLE else View.GONE)
         setViewVisibility(R.id.kaspi_kaspi_label, if (expanded) View.VISIBLE else View.GONE)
-        glass.applyText(this, R.id.kaspi_amount, glass.day.text, glass.night.text)
-        for (view in listOf(R.id.kaspi_label, R.id.kaspi_time, R.id.kaspi_kaspi_label)) {
-            glass.applyText(this, view, glass.day.secondary, glass.night.secondary)
-        }
+        glass.applyText(this, R.id.kaspi_kaspi_label, glass.day.secondary, glass.night.secondary)
         setContentDescription(R.id.kaspi_visibility,
             context.getString(if (balance.hidden) R.string.kaspi_show_balance else R.string.kaspi_hide_balance))
         for ((view, drawable) in listOf(
@@ -118,8 +130,10 @@ private fun RemoteViews.bindActions(context: Context, id: Int) {
         .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
     val open = PendingIntent.getActivity(context, id, Intent(context, OpenKaspiActivity::class.java), flags)
     setOnClickPendingIntent(R.id.kaspi_amount, edit)
+    setOnClickPendingIntent(R.id.kaspi_amount_image, edit)
     setOnClickPendingIntent(R.id.kaspi_edit, edit)
     setOnClickPendingIntent(R.id.kaspi_label, settings)
+    setOnClickPendingIntent(R.id.kaspi_label_image, settings)
     setOnClickPendingIntent(R.id.kaspi_visibility, PendingIntent.getBroadcast(context, id, toggle, flags))
     setOnClickPendingIntent(R.id.kaspi_kaspi, open)
     setOnClickPendingIntent(R.id.kaspi_kaspi_label, open)

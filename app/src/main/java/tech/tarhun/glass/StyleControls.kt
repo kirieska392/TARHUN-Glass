@@ -11,23 +11,21 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import tech.tarhun.glass.engine.GlassStyle
+import tech.tarhun.glass.engine.GlassStyleCodec
 import tech.tarhun.glass.engine.GlassTheme
 import tech.tarhun.glass.engine.GlassTint
 import kotlin.math.roundToInt
 
-internal val styleSaver = listSaver<GlassStyle, Any>(
-    save = { listOf(it.theme.name, it.tint.name, it.opacity, it.requestLauncherBlur) },
-    restore = {
-        GlassStyle(GlassTheme.valueOf(it[0] as String), GlassTint.valueOf(it[1] as String),
-            it[2] as Int, it[3] as Boolean)
-    },
+internal val styleSaver = Saver<GlassStyle, String>(
+    save = { GlassStyleCodec.encode(it) },
+    restore = GlassStyleCodec::decode,
 )
 
 internal fun themeLabel(theme: GlassTheme) = when (theme) {

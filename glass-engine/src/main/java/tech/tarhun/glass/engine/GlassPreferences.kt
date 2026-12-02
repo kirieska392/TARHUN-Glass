@@ -90,9 +90,9 @@ class GlassPreferences(context: Context) {
     }
 }
 
-internal object GlassStyleCodec {
+object GlassStyleCodec {
     fun encode(style: GlassStyle): String = with(style.normalized()) {
-        listOf(theme.name, tint.name, opacity, requestLauncherBlur).joinToString("|")
+        listOf(theme.name, tint.name, opacity, requestLauncherBlur, TypographyCodec.encode(typography)).joinToString("|")
     }
 
     fun decode(value: String?): GlassStyle {
@@ -104,6 +104,7 @@ internal object GlassStyleCodec {
             opacity = parts.getOrNull(2)?.toIntOrNull() ?: defaults.opacity,
             requestLauncherBlur = parts.getOrNull(3)?.toBooleanStrictOrNull()
                 ?: defaults.requestLauncherBlur,
+            typography = TypographyCodec.decode(parts.getOrNull(4)),
         ).normalized()
     }
 }
