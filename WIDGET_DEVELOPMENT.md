@@ -36,8 +36,14 @@ surface.applyText(views, clockId, surface.day.text, surface.night.text)
 
 Добавьте запись `WidgetCatalogEntry` в `WidgetCatalog.kt` с уникальным ключом, названием, описанием, непустым списком форматов и функцией Compose-предпросмотра. В `pin` передайте выбранный по индексу `ComponentName` в `AppWidgetManager.requestPinAppWidget`. `refresh` обновляет экземпляры модуля, `installed` возвращает стиль каждого размещённого ID, а `edit` открывает Activity конфигурации для ID. Общие экраны используют эту запись для каталога, предпросмотра и списка экземпляров.
 
-## 5. Проверьте модуль
+## 5. Добавьте типографику
+
+Применяйте `GlassStyle.typography.value` к основному значению и `GlassStyle.typography.supporting` ко второстепенным данным. Для статического текста используйте `GlassWidgetText.apply` с парой TextView и ImageView, границами слота и доступным описанием. Для часов используйте `GlassRemoteViews.applyClock` с исходным `TextClock` и контейнером для выбранного варианта. Оба пути работают через RemoteViews. Пример статического текста находится в `KaspiRenderer.kt`, пример часов в `DemoRenderer.kt`. Для закрытых данных формируйте описание и пиксели после применения маски. [TYPOGRAPHY.md](TYPOGRAPHY.md)
+
+Параметры, которые нужно восстановить и удалить вместе со стилем, можно записать через опциональный аргумент модуля в `GlassPreferences.saveWidget`. Зарегистрируйте обработчики удаления и смены ID с тем же идентификатором модуля.
+
+## 6. Проверьте модуль
 
 Соберите `:app:assembleDebug` и запустите `testDebugUnitTest`, `lintDebug` и доступные инструментальные тесты. Добавьте два экземпляра, измените оформление одного, перезапустите приложение, смените системную тему и часовой пояс. Проверьте доступные размеры, поведение на обычном лаунчере, сохранение настроек при обновлении APK и удаление экземпляра.
 
-Будущие модули Foundation — Kaspi Glass, Glass Battery, Glass Weather, Glass Music, Glass System, Glass Subscriptions и Glass Calendar. Каталог Alpha содержит Glass Demo.
+Каталог Alpha содержит Glass Demo и Kaspi Glass. Будущие модули — Glass Battery, Glass Weather, Glass Music, Glass System, Glass Subscriptions и Glass Calendar.
