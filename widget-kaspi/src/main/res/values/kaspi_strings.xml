@@ -1,0 +1,18 @@
+<resources>
+    <string name="kaspi_name">Kaspi Glass</string>
+    <string name="kaspi_description">Баланс в тенге с ручным обновлением</string>
+    <string name="kaspi_balance">Баланс</string>
+    <string name="kaspi_balance_expanded">Баланс · KZT</string>
+    <string name="kaspi_empty">—</string>
+    <string name="kaspi_hidden">••••</string>
+    <string name="kaspi_no_update">Нет записи</string>
+    <string name="kaspi_edit_balance">Изменить баланс</string>
+    <string name="kaspi_hide_balance">Скрыть баланс</string>
+    <string name="kaspi_show_balance">Показать баланс</string>
+    <string name="kaspi_open_app">Открыть Kaspi.kz</string>
+    <string name="kaspi_short">Kaspi</string>
+    <string name="kaspi_not_installed">Приложение Kaspi.kz не установлено</string>
+    <string name="kaspi_updated">Обновлено %1\$s</string>
+    <string name="kaspi_amount_description">Баланс %1\$s. Изменить вручную</string>
+    <string name="kaspi_hidden_description">Баланс скрыт. Изменить вручную</string>
+</resources>

@@ -7,10 +7,14 @@
         <flag name="small" value="0x2" />
         <flag name="medium" value="0x8" />
         <flag name="large" value="0x10" />
+        <flag name="extraLarge" value="0x20" />
+        <flag name="extraLargeLong" value="0x40" />
     </attr>
     <attr name="previewSize">
         <flag name="small" value="0x2" />
         <flag name="medium" value="0x8" />
         <flag name="large" value="0x10" />
+        <flag name="extraLarge" value="0x20" />
+        <flag name="extraLargeLong" value="0x40" />
     </attr>
 </resources>

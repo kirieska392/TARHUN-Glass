@@ -271,6 +271,9 @@ private fun Catalogue(
             GlassMark(Modifier.size(21.dp))
         }
         SizePicker(entry.sizes, size, onSize)
+        entry.manage?.let { manage ->
+            OutlinedButton(onClick = manage, modifier = Modifier.fillMaxWidth()) { Text("Управлять балансом") }
+        }
         if (pinSupported == false) {
             Text("Чтобы добавить виджет, откройте список виджетов лаунчера и выберите ${entry.name}.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -398,7 +401,7 @@ private fun About() {
     Panel {
         GlassMark(Modifier.size(38.dp))
         Text("TARHUN Glass", style = MaterialTheme.typography.headlineSmall)
-        Text("0.1.0 Alpha · Foundation", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("0.2.0 Alpha", color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     Panel {
         Text("Приватность", style = MaterialTheme.typography.titleMedium)

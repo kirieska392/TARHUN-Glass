@@ -1,0 +1,112 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout
+        android:id="@+id/kaspi_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="13dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="9dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/kaspi_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:minHeight="30dp"
+                android:gravity="center_vertical"
+                android:text="@string/kaspi_balance"
+                android:textColor="#633939"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:id="@+id/kaspi_visibility"
+                android:layout_width="44dp"
+                android:layout_height="34dp"
+                android:contentDescription="@string/kaspi_hide_balance"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/kaspi_ic_eye" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/kaspi_amount"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.045"
+            android:maxLines="1"
+            android:text="@string/kaspi_empty"
+            android:textColor="#271B1C"
+            android:textDirection="ltr"
+            android:textSize="32sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/kaspi_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/kaspi_no_update"
+                android:textColor="#633939"
+                android:textSize="11sp" />
+
+            <ImageView
+                android:id="@+id/kaspi_edit"
+                android:layout_width="38dp"
+                android:layout_height="32dp"
+                android:contentDescription="@string/kaspi_edit_balance"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/kaspi_ic_edit"
+
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/kaspi_kaspi_label"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="@string/kaspi_short"
+                android:textColor="#633939"
+                android:textSize="11sp"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/kaspi_kaspi"
+                android:layout_width="38dp"
+                android:layout_height="32dp"
+                android:contentDescription="@string/kaspi_open_app"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/kaspi_ic_arrow" />
+        </LinearLayout>
+    </LinearLayout>
+</merge>
