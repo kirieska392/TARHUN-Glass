@@ -48,6 +48,8 @@ object GlassWidgetText {
         val night = if (day == null) null else if (dayColor == nightColor) day
             else bitmap(context, text, style, baseSp, widthDp, heightDp, nightColor)
         if (day != null && night != null) {
+            views.setTextViewText(slot.textView, "")
+            views.setContentDescription(slot.textView, null)
             views.setViewVisibility(slot.textView, View.GONE)
             views.setViewVisibility(slot.imageView, View.VISIBLE)
             views.setIcon(slot.imageView, "setImageIcon", Icon.createWithBitmap(day), Icon.createWithBitmap(night))
@@ -55,6 +57,8 @@ object GlassWidgetText {
         } else {
             views.setViewVisibility(slot.textView, if (visible) View.VISIBLE else View.INVISIBLE)
             views.setViewVisibility(slot.imageView, View.GONE)
+            views.setImageViewBitmap(slot.imageView, null)
+            views.setContentDescription(slot.imageView, null)
             views.setTextViewText(slot.textView, text)
             if (description.isNotEmpty()) views.setContentDescription(slot.textView, description)
             views.setTextViewTextSize(slot.textView, TypedValue.COMPLEX_UNIT_SP, nativeSp)

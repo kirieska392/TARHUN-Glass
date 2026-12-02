@@ -202,10 +202,16 @@ object GlassFonts {
             val destination = File(folder, "$id.font")
             if (destination.exists()) return id
             require(folder.listFiles().orEmpty().count { it.extension == "font" } < MaxImports) { "Font limit reached" }
-            val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-                ?.use { if (it.moveToFirst()) it.getString(0) else null }
-                ?.substringBeforeLast('.')?.filterNot { it.isISOControl() }?.take(80)?.takeIf { it.isNotBlank() }
-                ?: "Локальный шрифт"
+            val displayName = if (uri.scheme == "content") {
+                runCatching {
+                    context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                        ?.use { if (it.moveToFirst()) it.getString(0) else null }
+                }.getOrNull()
+            } else {
+                uri.lastPathSegment
+            }
+            val name = displayName?.substringBeforeLast('.')?.filterNot { it.isISOControl() }
+                ?.take(80)?.takeIf { it.isNotBlank() } ?: "Локальный шрифт"
             File(folder, "$id.name").writeText(name)
             if (!temporary.renameTo(destination)) throw IOException("Unable to save font")
             return id

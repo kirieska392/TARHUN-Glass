@@ -41,8 +41,16 @@ class GlassPreferences(context: Context) {
         return ids.associateWith { readWidget(preferences, it) }
     }
 
-    suspend fun saveWidget(id: Int, style: GlassStyle) {
-        store.edit { it[widgetKey(id)] = GlassStyleCodec.encode(style) }
+    suspend fun saveWidget(id: Int, style: GlassStyle, options: Pair<String, String>? = null) {
+        store.edit {
+            it[widgetKey(id)] = GlassStyleCodec.encode(style)
+            options?.let { (module, value) -> it[optionsKey(module, id)] = value }
+        }
+    }
+
+    suspend fun widgetOptions(module: String, ids: Iterable<Int>): Map<Int, String?> {
+        val values = store.data.first()
+        return ids.associateWith { values[optionsKey(module, it)] }
     }
 
     suspend fun initializeWidget(id: Int): GlassStyle {
@@ -57,23 +65,25 @@ class GlassPreferences(context: Context) {
         return readWidget(values, id)
     }
 
-    suspend fun removeWidgets(ids: IntArray) {
+    suspend fun removeWidgets(ids: IntArray, module: String? = null) {
         store.edit { preferences ->
-            ids.forEach { preferences.remove(widgetKey(it)) }
+            ids.forEach { id ->
+                preferences.remove(widgetKey(id))
+                module?.let { preferences.remove(optionsKey(it, id)) }
+            }
         }
     }
 
-    suspend fun restoreWidgets(oldIds: IntArray, newIds: IntArray) {
+    suspend fun restoreWidgets(oldIds: IntArray, newIds: IntArray, module: String? = null) {
         store.edit { preferences ->
-            val keys = oldIds.zip(newIds).map { (oldId, newId) -> widgetKey(oldId) to widgetKey(newId) }
+            val keys = oldIds.zip(newIds).flatMap { (old, new) ->
+                listOfNotNull(widgetKey(old) to widgetKey(new),
+                    module?.let { optionsKey(it, old) to optionsKey(it, new) })
+            }
             val saved = keys.map { (old, new) -> new to preferences[old] }
             val destinations = keys.mapTo(mutableSetOf()) { it.second }
-            keys.forEach { (old, _) ->
-                if (old !in destinations) preferences.remove(old)
-            }
-            saved.forEach { (new, value) ->
-                if (value != null) preferences[new] = value
-            }
+            keys.forEach { (old, _) -> if (old !in destinations) preferences.remove(old) }
+            saved.forEach { (new, value) -> if (value != null) preferences[new] = value }
         }
     }
 
@@ -83,6 +93,8 @@ class GlassPreferences(context: Context) {
         preferences[widgetKey(id)]?.let(GlassStyleCodec::decode) ?: readDefaults(preferences)
 
     private fun widgetKey(id: Int) = stringPreferencesKey("widget_${id}_style")
+
+    private fun optionsKey(module: String, id: Int) = stringPreferencesKey("widget_${id}_${module}_options")
 
     private companion object {
         val Defaults = stringPreferencesKey("glass_defaults")

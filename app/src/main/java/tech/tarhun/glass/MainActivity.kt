@@ -116,20 +116,24 @@ class MainActivity : ComponentActivity() {
     private fun inspect(showMessage: Boolean = false) {
         lifecycleScope.launch {
             val capabilities = LauncherCapabilities.read(this@MainActivity)
-            try {
-                val instances = catalog.flatMap { entry ->
+            var error = false
+            val previous = snapshot?.instances.orEmpty()
+            val instances = catalog.flatMap { entry ->
+                try {
                     entry.refresh()
                     entry.installed().map { (id, style) -> InstalledWidget(entry, id, style) }
+                } catch (_: IOException) {
+                    error = true
+                    previous.filter { it.entry == entry }
+                } catch (_: IllegalStateException) {
+                    error = true
+                    previous.filter { it.entry == entry }
                 }
-                snapshot = DeviceSnapshot(capabilities, instances)
-                if (showMessage) message.showSnackbar("Параметры лаунчера обновлены")
-            } catch (_: IOException) {
-                snapshot = DeviceSnapshot(capabilities, snapshot?.instances.orEmpty(), error = true)
-                if (showMessage) message.showSnackbar("Не удалось прочитать настройки виджетов")
-            } catch (_: IllegalStateException) {
-                snapshot = DeviceSnapshot(capabilities, snapshot?.instances.orEmpty(), error = true)
-                if (showMessage) message.showSnackbar("Не удалось обновить виджеты")
             }
+            snapshot = DeviceSnapshot(capabilities, instances, error)
+            if (showMessage) message.showSnackbar(
+                if (error) "Часть виджетов не удалось обновить" else "Параметры лаунчера обновлены",
+            )
         }
     }
 

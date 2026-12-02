@@ -39,4 +39,24 @@ class GlassStyleTest {
         assertEquals(GlassStyle(GlassTheme.DARK, opacity = 20), GlassStyleCodec.decode("DARK|retired|-7"))
         assertEquals(GlassStyle(), GlassStyleCodec.decode("bad|bad|NaN|maybe"))
     }
+
+    @Test
+    fun legacyStylesAndBothTextRolesSurviveEncoding() {
+        val legacy = GlassStyleCodec.decode("DARK|AMBER|81|true")
+        assertEquals(GlassTypography(), legacy.typography)
+        val style = legacy.copy(typography = GlassTypography(
+            GlassTextStyle("robotoflex", 700, true, 129, -20),
+            GlassTextStyle("notosans", 500, false, 87, 50),
+        ))
+        assertEquals(style, GlassStyleCodec.decode(GlassStyleCodec.encode(style)))
+        assertEquals(GlassTypography(), GlassStyleCodec.decode("DARK|MINT|56|false|?!").typography)
+    }
+
+    @Test
+    fun importedFontIdsAndOutOfRangeTypographyAreHandled() {
+        val imported = "user_" + "a".repeat(64)
+        val value = TypographyCodec.decode("$imported,700,true,999,999;../../local,0,false,0,-999")
+        assertEquals(GlassTextStyle(imported, 700, true, 140, 150), value.value)
+        assertEquals(GlassTextStyle("system", 100, false, 75, -50), value.supporting)
+    }
 }

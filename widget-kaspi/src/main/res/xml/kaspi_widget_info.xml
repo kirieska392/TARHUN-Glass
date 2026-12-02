@@ -16,6 +16,11 @@
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen"
     android:widgetFeatures="reconfigurable|configuration_optional"
+    app:allowMultipleSizes="true"
+    app:previewLayoutMedium="@layout/kaspi_widget"
+    app:previewLayoutLarge="@layout/kaspi_widget"
+    app:previewLayoutExtraLarge="@layout/kaspi_widget"
+    app:previewLayoutExtraLargeLong="@layout/kaspi_widget"
     app:previewSize="medium"
     app:widgetSize="medium|large|extraLarge|extraLargeLong"
     app:widgetStyle="colorful" />

@@ -35,12 +35,11 @@ class KaspiWidgets(context: Context) {
 
     suspend fun installedStyles() = styleStore.styles(ids().asIterable())
 
-    suspend fun options(id: Int) = store.snapshot(listOf(id)).second.getValue(id)
+    suspend fun options(id: Int) = decodeKaspiOptions(styleStore.widgetOptions(Module, listOf(id))[id])
 
     suspend fun save(id: Int, style: GlassStyle, options: KaspiOptions): Boolean = updates.withLock {
         if (!owns(id)) return@withLock false
-        styleStore.saveWidget(id, style)
-        store.saveOptions(id, options)
+        styleStore.saveWidget(id, style, Module to options.encode())
         publish(intArrayOf(id))
         true
     }
@@ -59,13 +58,11 @@ class KaspiWidgets(context: Context) {
     suspend fun refresh(ids: IntArray = ids()) = updates.withLock { publish(ids) }
 
     internal suspend fun remove(ids: IntArray) = updates.withLock {
-        styleStore.removeWidgets(ids)
-        store.remove(ids)
+        styleStore.removeWidgets(ids, Module)
     }
 
     internal suspend fun restore(oldIds: IntArray, newIds: IntArray) = updates.withLock {
-        styleStore.restoreWidgets(oldIds, newIds)
-        store.restore(oldIds, newIds)
+        styleStore.restoreWidgets(oldIds, newIds, Module)
         publish(newIds)
     }
 
@@ -74,11 +71,12 @@ class KaspiWidgets(context: Context) {
     private suspend fun publish(ids: IntArray) {
         if (ids.isEmpty()) return
         val supported = LauncherCapabilities.read(app).samsungHome
-        val (balance, options) = store.snapshot(ids.asIterable())
+        val balance = store.snapshot()
+        val options = styleStore.widgetOptions(Module, ids.asIterable())
         for (id in ids) {
             if (!owns(id)) continue
             val style = styleStore.initializeWidget(id)
-            manager.updateAppWidget(id, renderKaspi(app, style, options.getValue(id), balance,
+            manager.updateAppWidget(id, renderKaspi(app, style, decodeKaspiOptions(options[id]), balance,
                 supported, id, manager.getAppWidgetOptions(id)))
         }
     }
@@ -86,6 +84,7 @@ class KaspiWidgets(context: Context) {
     companion object {
         const val EDIT_AMOUNT = "tech.tarhun.glass.kaspi.EDIT_AMOUNT"
         const val TOGGLE = "tech.tarhun.glass.kaspi.TOGGLE"
+        private const val Module = "kaspi"
         private val updates = Mutex()
 
         fun configIntent(context: Context, id: Int? = null, editAmount: Boolean = false): Intent =
@@ -101,7 +100,8 @@ class KaspiWidgetProvider : AppWidgetProvider() {
             KaspiWidgets.TOGGLE -> handle(context) {
                 toggle(intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID))
             }
-            Intent.ACTION_MY_PACKAGE_REPLACED -> handle(context) { refresh() }
+            Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_LOCALE_CHANGED, Intent.ACTION_TIMEZONE_CHANGED ->
+                handle(context) { refresh() }
             AppWidgetManager.ACTION_APPWIDGET_RESTORED -> {
                 val old = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_OLD_IDS)
                 val new = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS)
