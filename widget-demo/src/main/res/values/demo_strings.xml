@@ -1,0 +1,7 @@
+<resources>
+    <string name="demo_2x1">Glass Demo · 2×1</string>
+    <string name="demo_2x2">Glass Demo · 2×2</string>
+    <string name="demo_4x2">Glass Demo · 4×2</string>
+    <string name="demo_description">Время и дата на полупрозрачном стекле</string>
+    <string name="glass_mark" translatable="false">✦</string>
+</resources>

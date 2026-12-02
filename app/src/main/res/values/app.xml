@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name" translatable="false">TARHUN Glass</string>
+    <style name="Theme.TarhunGlass" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101614</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

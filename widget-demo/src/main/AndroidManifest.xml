@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:supportsRtl="true">
+        <receiver android:name=".DemoStripProvider" android:exported="false" android:label="@string/demo_2x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/demo_2x1" />
+        </receiver>
+
+        <receiver android:name=".DemoSquareProvider" android:exported="false" android:label="@string/demo_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/demo_2x2" />
+        </receiver>
+
+        <receiver android:name=".DemoWideProvider" android:exported="false" android:label="@string/demo_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/demo_4x2" />
+        </receiver>
+    </application>
+</manifest>
