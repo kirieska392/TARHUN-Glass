@@ -38,7 +38,7 @@ surface.applyText(views, clockId, surface.day.text, surface.night.text)
 
 ## 5. Добавьте типографику
 
-Применяйте `GlassStyle.typography.value` к основному значению и `GlassStyle.typography.supporting` ко второстепенным данным. Для статического текста используйте `GlassWidgetText.apply` с парой TextView и ImageView, границами слота и доступным описанием. Для часов используйте `GlassRemoteViews.applyClock` с исходным `TextClock` и контейнером для выбранного варианта. Оба пути работают через RemoteViews. Пример статического текста находится в `KaspiRenderer.kt`, пример часов в `DemoRenderer.kt`. Для закрытых данных формируйте описание и пиксели после применения маски. [TYPOGRAPHY.md](TYPOGRAPHY.md)
+Применяйте `GlassStyle.typography.value` к основному значению и `GlassStyle.typography.supporting` ко второстепенным данным. Для статического текста передайте в `GlassWidgetText.apply` границы в dp, доступное описание и `WidgetTextSlot` с идентификаторами обычного TextView, резервного ImageView и FrameLayout для выбранной нативной гарнитуры. У резервного ImageView задайте `adjustViewBounds="false"` и `scaleType="centerInside"`. Для часов используйте `GlassRemoteViews.applyClock` с исходным `TextClock` и контейнером для выбранного варианта. Оба пути работают через RemoteViews. Пример статического текста находится в `KaspiRenderer.kt`, пример часов в `DemoRenderer.kt`. Для закрытых данных формируйте описание и пиксели после применения маски. [TYPOGRAPHY.md](TYPOGRAPHY.md)
 
 Параметры, которые нужно восстановить и удалить вместе со стилем, можно записать через опциональный аргумент модуля в `GlassPreferences.saveWidget`. Зарегистрируйте обработчики удаления и смены ID с тем же идентификатором модуля.
 

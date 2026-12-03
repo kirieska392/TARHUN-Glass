@@ -38,8 +38,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start|center_vertical"
-                    android:adjustViewBounds="true"
-                    android:scaleType="fitCenter"
+                    android:adjustViewBounds="false"
+                    android:scaleType="centerInside"
+                    android:visibility="gone" />
+                <FrameLayout
+                    android:id="@+id/kaspi_label_native"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="30dp"
                     android:visibility="gone" />
             </FrameLayout>
 
@@ -76,8 +82,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
-                android:adjustViewBounds="true"
-                android:scaleType="fitCenter"
+                android:adjustViewBounds="false"
+                android:scaleType="centerInside"
+                android:visibility="gone" />
+            <FrameLayout
+                android:id="@+id/kaspi_amount_native"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
                 android:visibility="gone" />
         </FrameLayout>
 
@@ -107,8 +119,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start|center_vertical"
-                    android:adjustViewBounds="true"
-                    android:scaleType="fitCenter"
+                    android:adjustViewBounds="false"
+                    android:scaleType="centerInside"
+                    android:visibility="gone" />
+                <FrameLayout
+                    android:id="@+id/kaspi_time_native"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+
                     android:visibility="gone" />
             </FrameLayout>
 

@@ -78,6 +78,9 @@ fun kaspiLayout(
     }
     val timestamp = balance.updatedAt?.let { updatedLabel(context, it, size.width >= if (expanded) 232f else 152f) }
         ?: context.getString(R.string.kaspi_no_update)
+    val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+    val edit = id?.let { PendingIntent.getActivity(context, it, KaspiWidgets.configIntent(context, it, editAmount = true), flags) }
+    val settings = id?.let { PendingIntent.getActivity(context, it, KaspiWidgets.configIntent(context, it), flags) }
     return RemoteViews(context.packageName, layout).apply {
         glass.applyBackground(this, if (experimental) android.R.id.background else R.id.kaspi_fill)
         val padding = if (expanded) 15 else 9
@@ -89,18 +92,18 @@ fun kaspiLayout(
         val baseAmount = (if (expanded) 37f else 29f) * options.scale / 100
         val contentWidth = size.width - padding * 2
         GlassWidgetText.apply(
-            context, this, WidgetTextSlot(R.id.kaspi_amount, R.id.kaspi_amount_image),
+            context, this, WidgetTextSlot(R.id.kaspi_amount, R.id.kaspi_amount_image, R.id.kaspi_amount_native),
             amount, amountDescription, primary, baseAmount,
             fitAmount(context, amount, baseAmount * primary.size / 100, contentWidth, size.height - 67),
-            contentWidth, size.height - 67, glass.day.text, glass.night.text,
+            contentWidth, size.height - 67, glass.day.text, glass.night.text, action = edit,
         )
         GlassWidgetText.apply(
-            context, this, WidgetTextSlot(R.id.kaspi_label, R.id.kaspi_label_image),
+            context, this, WidgetTextSlot(R.id.kaspi_label, R.id.kaspi_label_image, R.id.kaspi_label_native),
             label, label, supporting, 13f, 13f * supporting.size / 100,
-            contentWidth - 44, 29f, glass.day.secondary, glass.night.secondary,
+            contentWidth - 44, 29f, glass.day.secondary, glass.night.secondary, action = settings,
         )
         GlassWidgetText.apply(
-            context, this, WidgetTextSlot(R.id.kaspi_time, R.id.kaspi_time_image),
+            context, this, WidgetTextSlot(R.id.kaspi_time, R.id.kaspi_time_image, R.id.kaspi_time_native),
             timestamp, timestamp, supporting, 11f, 11f * supporting.size / 100,
             contentWidth - if (expanded) 112 else 38, 32f, glass.day.secondary, glass.night.secondary,
             visible = options.showUpdated,
@@ -118,14 +121,12 @@ fun kaspiLayout(
             setIcon(view, "setImageIcon", Icon.createWithResource(context, drawable).setTint(glass.day.text),
                 Icon.createWithResource(context, drawable).setTint(glass.night.text))
         }
-        if (id != null) bindActions(context, id)
+        if (id != null) bindActions(context, id, requireNotNull(edit), requireNotNull(settings))
     }
 }
 
-private fun RemoteViews.bindActions(context: Context, id: Int) {
+private fun RemoteViews.bindActions(context: Context, id: Int, edit: PendingIntent, settings: PendingIntent) {
     val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-    val edit = PendingIntent.getActivity(context, id, KaspiWidgets.configIntent(context, id, editAmount = true), flags)
-    val settings = PendingIntent.getActivity(context, id, KaspiWidgets.configIntent(context, id), flags)
     val toggle = Intent(context, KaspiWidgetProvider::class.java).setAction(KaspiWidgets.TOGGLE)
         .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
     val open = PendingIntent.getActivity(context, id, Intent(context, OpenKaspiActivity::class.java), flags)

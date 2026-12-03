@@ -27,7 +27,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-abstract class GenerateClockFonts : DefaultTask() {
+abstract class GenerateWidgetFonts : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val catalog: RegularFileProperty
@@ -43,18 +43,30 @@ abstract class GenerateClockFonts : DefaultTask() {
         val fonts = root.resolve("font").apply { mkdirs() }
         val namespace = "http://schemas.android.com/apk/res/android"
         fun layout(key: String, family: String, weight: Int, italic: Boolean) {
+            val fontAttributes = """
+                android:fontFamily="$family"
+                android:textFontWeight="$weight"
+                android:textStyle="${if (italic) "italic" else "normal"}"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+            """.trimIndent().prependIndent("    ")
             layouts.resolve("tarhun_clock_$key.xml").writeText(
-                """
-                <TextClock xmlns:android="$namespace"
-                    android:id="@id/tarhun_live_clock"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="$family"
-                    android:textFontWeight="$weight"
-                    android:textStyle="${if (italic) "italic" else "normal"}"
-                    android:includeFontPadding="false"
-                    android:maxLines="1" />
-                """.trimIndent() + "\n",
+                """<TextClock xmlns:android="$namespace"
+                    |    android:id="@id/tarhun_live_clock"
+                    |    android:layout_width="match_parent"
+                    |    android:layout_height="wrap_content"
+                    |$fontAttributes />
+                """.trimMargin() + "\n",
+            )
+            layouts.resolve("tarhun_text_$key.xml").writeText(
+                """<TextView xmlns:android="$namespace"
+                    |    android:id="@id/tarhun_widget_text"
+                    |    android:layout_width="match_parent"
+                    |    android:layout_height="wrap_content"
+                    |    android:layout_gravity="center_vertical"
+                    |    android:ellipsize="end"
+                    |$fontAttributes />
+                """.trimMargin() + "\n",
             )
         }
 
@@ -92,11 +104,11 @@ abstract class GenerateClockFonts : DefaultTask() {
     }
 }
 
-val generateClockFonts = tasks.register<GenerateClockFonts>("generateClockFonts") {
+val generateWidgetFonts = tasks.register<GenerateWidgetFonts>("generateWidgetFonts") {
     catalog.set(layout.projectDirectory.file("src/main/assets/tarhun_fonts/catalog.tsv"))
-    resources.set(layout.buildDirectory.dir("generated/clockFonts/res"))
+    resources.set(layout.buildDirectory.dir("generated/widgetFonts/res"))
 }
 
 androidComponents.onVariants { variant ->
-    variant.sources.res?.addGeneratedSourceDirectory(generateClockFonts, GenerateClockFonts::resources)
+    variant.sources.res?.addGeneratedSourceDirectory(generateWidgetFonts, GenerateWidgetFonts::resources)
 }

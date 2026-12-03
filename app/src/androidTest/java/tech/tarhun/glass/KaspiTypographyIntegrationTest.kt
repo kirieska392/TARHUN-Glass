@@ -4,6 +4,8 @@ import android.Manifest
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.graphics.Paint
 import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
@@ -105,8 +107,95 @@ class KaspiTypographyIntegrationTest {
         assertTrue(image.contentDescription.toString().contains("₸"))
         assertEquals("", rendered.findViewById<TextView>(KaspiR.id.kaspi_amount).text.toString())
         kaspiLayout(context, customStyle, options, amount.copy(hidden = true), size).reapply(context, rendered)
-        assertEquals("Баланс скрыт. Изменить вручную", image.contentDescription.toString())
-        assertFalse(image.contentDescription.toString().contains("123"))
+        val native = rendered.findViewById<FrameLayout>(KaspiR.id.kaspi_amount_native)
+            .findViewById<TextView>(EngineR.id.tarhun_widget_text)
+        val maskedDescription = native?.contentDescription ?: image.contentDescription
+        assertEquals("Баланс скрыт. Изменить вручную", maskedDescription.toString())
+        assertFalse(maskedDescription.toString().contains("123"))
+    }
+
+    @Test
+    fun nativeTextAndFallbackRenderAllFamiliesAtWidgetSizes() = onMain {
+        val fonts = GlassFonts.catalog(context).filterNot { it.imported }
+        val value = KaspiBalance(amount = 12_345_670, updatedAt = 1_735_732_800_000)
+        for (density in listOf(160, 280, 480)) {
+            val display = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
+                densityDpi = density
+                fontScale = 1f
+            })
+            for (size in listOf(SizeF(150f, 110f), SizeF(232f, 126f), SizeF(350f, 180f))) {
+                for (family in fonts) {
+                    val typography = GlassTypography(GlassTextStyle(family.id), GlassTextStyle(family.id))
+                    val root = kaspiLayout(display, customStyle.copy(typography = typography), KaspiOptions(), value, size)
+                        .apply(display, FrameLayout(display))
+                    val native = root.findViewById<FrameLayout>(KaspiR.id.kaspi_amount_native)
+                        .findViewById<TextView>(EngineR.id.tarhun_widget_text)
+                    val image = root.findViewById<ImageView>(KaspiR.id.kaspi_amount_image)
+                    val system = root.findViewById<TextView>(KaspiR.id.kaspi_amount)
+                    val description = when {
+                        native != null -> native.contentDescription
+                        image.visibility == View.VISIBLE -> image.contentDescription
+                        else -> system.contentDescription
+                    }.toString()
+                    assertTrue("${family.name} at $size and $density dpi",
+                        description.contains("123 456,7") && description.contains("₸"))
+                    if (family.id == "inter") {
+                        assertNotNull(native)
+                        assertEquals(View.GONE, image.visibility)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun rasterPreservesPixelDensityWithoutUpscaling() = onMain {
+        val value = KaspiBalance(amount = 12_345_670)
+        val size = SizeF(232f, 126f)
+        val widths = listOf(160, 280, 480).map { density ->
+            val target = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
+                densityDpi = density
+                fontScale = 1f
+            })
+            // JetBrains Mono needs the bundled fallback for ₸.
+            val root = kaspiLayout(target, customStyle, KaspiOptions(), value, size)
+                .apply(target, FrameLayout(target))
+            val image = root.findViewById<ImageView>(KaspiR.id.kaspi_amount_image)
+            val drawable = image.drawable as BitmapDrawable
+            val bitmap = drawable.bitmap
+            assertEquals(Bitmap.Config.ARGB_8888, bitmap.config)
+            assertEquals(Bitmap.DENSITY_NONE, bitmap.density)
+            assertEquals(bitmap.width, drawable.intrinsicWidth)
+            assertEquals(bitmap.height, drawable.intrinsicHeight)
+            assertEquals(ImageView.ScaleType.CENTER_INSIDE, image.scaleType)
+            image.measure(
+                View.MeasureSpec.makeMeasureSpec(bitmap.width + 12, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(bitmap.height + 12, View.MeasureSpec.EXACTLY),
+            )
+            image.layout(0, 0, image.measuredWidth, image.measuredHeight)
+            val matrix = FloatArray(9).also(image.imageMatrix::getValues)
+            assertEquals(1f, matrix[android.graphics.Matrix.MSCALE_X], 0f)
+            assertEquals(1f, matrix[android.graphics.Matrix.MSCALE_Y], 0f)
+            bitmap.width
+        }
+        assertTrue(widths.zipWithNext().all { (a, b) -> a < b })
+        assertTrue("High-density source should exceed the old 380px cap: $widths", widths.last() > 380)
+    }
+
+    @Test
+    fun nativeKaspiTypefaceClearsWhenSwitchingToHiddenFallback() = onMain {
+        val size = SizeF(240f, 125f)
+        val options = KaspiOptions()
+        val balance = KaspiBalance(amount = 12_345_670)
+        val inter = customStyle.copy(typography = GlassTypography(GlassTextStyle("inter", 700)))
+        val root = kaspiLayout(context, inter, options, balance, size).apply(context, FrameLayout(context))
+        val container = root.findViewById<FrameLayout>(KaspiR.id.kaspi_amount_native)
+        val text = container.findViewById<TextView>(EngineR.id.tarhun_widget_text)
+        assertEquals(700, text.typeface.weight)
+        assertTrue(text.text.contains("₸"))
+        kaspiLayout(context, GlassStyle(), options, balance.copy(hidden = true), size).reapply(context, root)
+        assertEquals(0, container.childCount)
+        assertEquals("••••", root.findViewById<TextView>(KaspiR.id.kaspi_amount).text.toString())
     }
 
     @Test

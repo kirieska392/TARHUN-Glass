@@ -405,7 +405,7 @@ private fun About() {
     Panel {
         GlassMark(Modifier.size(38.dp))
         Text("TARHUN Glass", style = MaterialTheme.typography.headlineSmall)
-        Text("0.2.0 Alpha", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("0.2.1 Alpha", color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     Panel {
         Text("Приватность", style = MaterialTheme.typography.titleMedium)

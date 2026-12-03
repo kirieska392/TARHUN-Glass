@@ -72,7 +72,9 @@ data class GlassFont(
 
 object GlassFonts {
     private data class Face(val family: String, val name: String, val resource: String,
-        val min: Int, val max: Int, val italic: Boolean, val slant: Int) {
+        val min: Int, val max: Int, val italic: Boolean, val slant: Int,
+        val cyrillic: Boolean, val kazakh: Boolean, val tenge: Boolean,
+    ) {
         val weights get() = (100..900 step 100).filter { it in min..max }
         fun supports(italic: Boolean) = this.italic == italic || slant != 0
     }
@@ -89,7 +91,8 @@ object GlassFonts {
             lines.map {
                 val values = it.split('\t')
                 Face(values[0], values[1], values[2], values[3].toInt(), values[4].toInt(),
-                    values[5].toBoolean(), values[6].toInt())
+                    values[5].toBoolean(), values[6].toInt(),
+                    values[7].toBoolean(), values[8].toBoolean(), values[9].toBoolean())
             }.toList().also { packagedFaces = it }
         }
     }
@@ -159,6 +162,21 @@ object GlassFonts {
                 if (italic && face.slant != 0) ", 'slnt' ${face.slant}" else "")
         }
         return builder.build()
+    }
+
+    internal fun textLayout(context: Context, choice: GlassTextStyle, text: String): Int {
+        if (choice.family != "system") {
+            val face = faces(context).firstOrNull {
+                it.family == choice.family && it.supports(choice.italic) && choice.weight in it.weights
+            } ?: return 0
+            if ((!face.tenge && '₸' in text) ||
+                (!face.cyrillic && text.any { it in 'А'..'я' || it == 'Ё' || it == 'ё' }) ||
+                (!face.kazakh && text.any { it in "ӘҒҚҢӨҰҮҺІәғқңөұүһі" })) return 0
+        }
+        val slant = if (choice.italic) "i" else "r"
+        return context.resources.getIdentifier(
+            "tarhun_text_${choice.family}_${choice.weight}_$slant", "layout", context.packageName,
+        )
     }
 
     fun clockLayout(context: Context, raw: GlassTextStyle): Int {
