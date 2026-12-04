@@ -8,6 +8,7 @@ data class GlassStyle(
     val tint: GlassTint = GlassTint.MINT,
     val opacity: Int = 56,
     val requestLauncherBlur: Boolean = false,
+    val typography: GlassTypography = GlassTypography(),
 ) {
     fun normalized() = copy(opacity = opacity.coerceIn(MIN_OPACITY, MAX_OPACITY))
 

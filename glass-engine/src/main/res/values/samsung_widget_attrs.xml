@@ -1,5 +1,10 @@
 <resources>
     <!-- Undocumented One UI Home metadata. See the research notes in PROGRESS.md. -->
+    <attr name="allowMultipleSizes" format="boolean" />
+    <attr name="previewLayoutMedium" format="reference" />
+    <attr name="previewLayoutLarge" format="reference" />
+    <attr name="previewLayoutExtraLarge" format="reference" />
+    <attr name="previewLayoutExtraLargeLong" format="reference" />
     <attr name="widgetStyle">
         <flag name="colorful" value="0x1" />
     </attr>
@@ -7,10 +12,14 @@
         <flag name="small" value="0x2" />
         <flag name="medium" value="0x8" />
         <flag name="large" value="0x10" />
+        <flag name="extraLarge" value="0x20" />
+        <flag name="extraLargeLong" value="0x40" />
     </attr>
     <attr name="previewSize">
         <flag name="small" value="0x2" />
         <flag name="medium" value="0x8" />
         <flag name="large" value="0x10" />
+        <flag name="extraLarge" value="0x20" />
+        <flag name="extraLargeLong" value="0x40" />
     </attr>
 </resources>

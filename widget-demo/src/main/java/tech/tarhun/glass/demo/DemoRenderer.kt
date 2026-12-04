@@ -3,7 +3,6 @@ package tech.tarhun.glass.demo
 import android.content.ComponentName
 import android.content.Context
 import android.util.SizeF
-import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import tech.tarhun.glass.engine.GlassMode
@@ -11,6 +10,7 @@ import tech.tarhun.glass.engine.GlassRemoteViews
 import tech.tarhun.glass.engine.GlassStyle
 import tech.tarhun.glass.engine.LauncherCapabilities
 import tech.tarhun.glass.engine.resolveGlassMode
+import tech.tarhun.glass.engine.applyClock
 
 internal fun renderDemo(
     context: Context,
@@ -29,10 +29,11 @@ internal fun renderDemo(
     for (variant in DemoLayout.entries) {
         variants[variant.minimum] = RemoteViews(context.packageName, layout).apply {
             glass.applyBackground(this, fill)
-            glass.applyText(this, R.id.demo_time, glass.day.text, glass.night.text)
-            glass.applyText(this, R.id.demo_date, glass.day.secondary, glass.night.secondary)
+            glass.applyClock(context, this, R.id.demo_time, R.id.demo_time_font,
+                style.typography.value, variant.timeSp)
+            glass.applyClock(context, this, R.id.demo_date, R.id.demo_date_font,
+                style.typography.supporting, 11f, supporting = true)
             glass.applyText(this, R.id.demo_mark, glass.day.accent, glass.night.accent)
-            setTextViewTextSize(R.id.demo_time, TypedValue.COMPLEX_UNIT_SP, variant.timeSp)
             setViewVisibility(R.id.demo_mark, if (variant == DemoLayout.WIDE) View.VISIBLE else View.GONE)
             openSettings?.let { setOnClickPendingIntent(R.id.demo_root, it) }
         }

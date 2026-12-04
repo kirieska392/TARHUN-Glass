@@ -1,0 +1,4 @@
+<resources>
+    <item name="tarhun_live_clock" type="id" />
+    <item name="tarhun_widget_text" type="id" />
+</resources>

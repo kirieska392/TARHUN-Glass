@@ -1,0 +1,37 @@
+inter	Inter	tarhun_inter_i_100	100	900	true	0	true	true	true
+inter	Inter	tarhun_inter_r_100	100	900	false	0	true	true	true
+manrope	Manrope	tarhun_manrope_r_200	200	800	false	0	true	false	false
+roboto	Roboto	tarhun_roboto_i_100	100	900	true	0	true	true	false
+roboto	Roboto	tarhun_roboto_r_100	100	900	false	0	true	true	false
+robotoflex	Roboto Flex	tarhun_robotoflex_r_100	100	1000	false	-10	true	true	true
+plusjakartasans	Plus Jakarta Sans	tarhun_plusjakartasans_i_200	200	800	true	0	false	false	true
+plusjakartasans	Plus Jakarta Sans	tarhun_plusjakartasans_r_200	200	800	false	0	false	false	true
+montserrat	Montserrat	tarhun_montserrat_i_100	100	900	true	0	true	true	true
+montserrat	Montserrat	tarhun_montserrat_r_100	100	900	false	0	true	true	true
+outfit	Outfit	tarhun_outfit_r_100	100	900	false	0	false	false	false
+ibmplexsans	IBM Plex Sans	tarhun_ibmplexsans_i_100	100	700	true	0	true	true	true
+ibmplexsans	IBM Plex Sans	tarhun_ibmplexsans_r_100	100	700	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_r_700	700	700	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_i_700	700	700	true	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_r_200	200	200	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_i_200	200	200	true	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_i_400	400	400	true	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_r_300	300	300	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_i_300	300	300	true	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_r_500	500	500	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_i_500	500	500	true	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_r_400	400	400	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_r_600	600	600	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_i_600	600	600	true	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_r_100	100	100	false	0	true	true	true
+ibmplexmono	IBM Plex Mono	tarhun_ibmplexmono_i_100	100	100	true	0	true	true	true
+jetbrainsmono	JetBrains Mono	tarhun_jetbrainsmono_i_100	100	800	true	0	true	false	false
+jetbrainsmono	JetBrains Mono	tarhun_jetbrainsmono_r_100	100	800	false	0	true	false	false
+rubik	Rubik	tarhun_rubik_i_300	300	900	true	0	true	true	true
+rubik	Rubik	tarhun_rubik_r_300	300	900	false	0	true	true	true
+raleway	Raleway	tarhun_raleway_i_100	100	900	true	0	true	true	true
+raleway	Raleway	tarhun_raleway_r_100	100	900	false	0	true	true	true
+notosans	Noto Sans	tarhun_notosans_i_100	100	900	true	0	true	true	true
+notosans	Noto Sans	tarhun_notosans_r_100	100	900	false	0	true	true	true
+exo2	Exo 2	tarhun_exo2_i_100	100	900	true	0	true	true	false
+exo2	Exo 2	tarhun_exo2_r_100	100	900	false	0	true	true	false
