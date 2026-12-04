@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "TARHUN Glass"
-include(":app", ":glass-engine", ":widget-demo", ":widget-kaspi")
+include(":app", ":glass-engine", ":widget-demo", ":widget-kaspi", ":widget-school")

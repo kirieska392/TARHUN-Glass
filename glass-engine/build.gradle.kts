@@ -68,6 +68,15 @@ abstract class GenerateWidgetFonts : DefaultTask() {
                     |$fontAttributes />
                 """.trimMargin() + "\n",
             )
+            layouts.resolve("tarhun_timer_$key.xml").writeText(
+                """<Chronometer xmlns:android="$namespace"
+                    |    android:id="@id/tarhun_live_timer"
+                    |    android:layout_width="match_parent"
+                    |    android:layout_height="wrap_content"
+                    |    android:ellipsize="end"
+                    |$fontAttributes />
+                """.trimMargin() + "\n",
+            )
         }
 
         for (weight in 100..900 step 100) {

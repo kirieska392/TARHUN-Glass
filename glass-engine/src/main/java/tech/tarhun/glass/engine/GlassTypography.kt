@@ -180,13 +180,20 @@ object GlassFonts {
     }
 
     fun clockLayout(context: Context, raw: GlassTextStyle): Int {
+        return liveTextLayout(context, raw, "clock")
+    }
+
+    internal fun timerLayout(context: Context, raw: GlassTextStyle): Int =
+        liveTextLayout(context, raw, "timer")
+
+    private fun liveTextLayout(context: Context, raw: GlassTextStyle, type: String): Int {
         val choice = raw.normalized()
         val weight = standardWeights.minBy { abs(it - choice.weight) }
         val style = if (choice.italic) "i" else "r"
         val family = choice.family.takeUnless { it.matches(ImportedId) } ?: "system"
-        val chosen = context.resources.getIdentifier("tarhun_clock_${family}_${weight}_$style", "layout", context.packageName)
+        val chosen = context.resources.getIdentifier("tarhun_${type}_${family}_${weight}_$style", "layout", context.packageName)
         return if (chosen != 0) chosen else
-            context.resources.getIdentifier("tarhun_clock_system_${weight}_$style", "layout", context.packageName)
+            context.resources.getIdentifier("tarhun_${type}_system_${weight}_$style", "layout", context.packageName)
     }
 
     @Synchronized

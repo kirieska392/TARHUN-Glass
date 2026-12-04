@@ -7,6 +7,8 @@ import tech.tarhun.glass.demo.DemoWidgets
 import tech.tarhun.glass.engine.GlassStyle
 import tech.tarhun.glass.kaspi.KaspiOptions
 import tech.tarhun.glass.kaspi.KaspiWidgets
+import tech.tarhun.glass.school.SchoolSize
+import tech.tarhun.glass.school.SchoolWidgets
 
 internal data class WidgetCatalogEntry(
     val key: String,
@@ -18,6 +20,7 @@ internal data class WidgetCatalogEntry(
     val refresh: suspend () -> Unit,
     val installed: suspend () -> Map<Int, GlassStyle>,
     val edit: (Int) -> Unit,
+    val manageLabel: String? = null,
     val manage: (() -> Unit)? = null,
 )
 
@@ -26,6 +29,7 @@ internal data class InstalledWidget(val entry: WidgetCatalogEntry, val id: Int, 
 internal fun widgetCatalog(context: Context): List<WidgetCatalogEntry> {
     val demo = DemoWidgets(context)
     val kaspi = KaspiWidgets(context)
+    val school = SchoolWidgets(context)
     return listOf(
         WidgetCatalogEntry(
             key = "glass-demo",
@@ -48,7 +52,21 @@ internal fun widgetCatalog(context: Context): List<WidgetCatalogEntry> {
             refresh = { kaspi.refresh() },
             installed = kaspi::installedStyles,
             edit = { id -> context.startActivity(KaspiWidgets.configIntent(context, id)) },
+            manageLabel = "Управлять балансом",
             manage = { context.startActivity(KaspiWidgets.configIntent(context)) },
+        ),
+        WidgetCatalogEntry(
+            key = "glass-school",
+            name = "Glass School",
+            summary = "Расписание уроков и живой таймер",
+            sizes = SchoolSize.entries.map(SchoolSize::label),
+            preview = { style, size, _ -> SchoolPreview(style, SchoolSize.entries[size]) },
+            pin = { school.pin(SchoolSize.entries[it]) },
+            refresh = school::refresh,
+            installed = school::installedStyles,
+            edit = { id -> context.startActivity(SchoolWidgets.configIntent(context, id)) },
+            manageLabel = "Открыть расписание",
+            manage = { context.startActivity(SchoolWidgets.todayIntent(context)) },
         ),
     )
 }

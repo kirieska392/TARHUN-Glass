@@ -1,0 +1,12 @@
+<resources>
+    <string name="school_strip_name">Glass School 2×1</string>
+    <string name="school_square_name">Glass School 2×2</string>
+    <string name="school_wide_name">Glass School 4×2</string>
+    <string name="school_description">Уроки, перемены и таймер по вашему расписанию</string>
+    <string name="school_unset">Расписание не настроено</string>
+    <string-array name="school_cells" translatable="false">
+        <item>2x1</item>
+        <item>2x2</item>
+        <item>4x2</item>
+    </string-array>
+</resources>
