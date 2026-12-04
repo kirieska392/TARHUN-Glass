@@ -16,8 +16,8 @@ android {
         applicationId = "tech.tarhun.glass"
         minSdk = 31
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.1-alpha"
+        versionCode = 4
+        versionName = "0.3.0-alpha"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":glass-engine"))
     implementation(project(":widget-demo"))
     implementation(project(":widget-kaspi"))
+    implementation(project(":widget-school"))
     implementation(platform("androidx.compose:compose-bom:2025.09.01"))
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.compose.foundation:foundation")

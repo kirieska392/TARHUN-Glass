@@ -1,0 +1,7 @@
+<ProgressBar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/school_progress_value"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="match_parent"
+    android:layout_height="5dp"
+    android:layout_marginVertical="2dp"
+    android:progressTint="#9764DB" />
